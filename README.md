@@ -50,9 +50,10 @@ name a client in a skill, and do not use a feature that only one client has.
 
 - **Other clients.** OpenAI Codex reads a `.codex-plugin/plugin.json`
   manifest. It is not here, because we did not verify its fields.
-- **The connector URL.** `.mcp.json` points at `https://niice.co/mcp`. We
-  did not confirm that a user of a brand portal on its own host can sign in
-  there.
+- **The connector URL.** `.mcp.json` points at `https://niice.co/mcp`, one
+  URL for every account. The server finds the account from the token of
+  the user, not from the host, and the sign-in is the normal Niice sign-in
+  page. We did not test it with a user who must sign in through SSO.
 - **The review feed** is on for a few accounts only. In an account with the
   feed off, `niice-review-submit` tells the person that the feed is not
   available.
