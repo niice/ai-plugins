@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "niice": {
+      "type": "http",
+      "url": "https://niice.co/mcp"
+    }
+  }
+}

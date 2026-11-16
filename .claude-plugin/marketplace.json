@@ -1,0 +1,11 @@
+{
+  "name": "niice",
+  "owner": { "name": "Niice" },
+  "plugins": [
+    {
+      "name": "niice",
+      "source": "./plugins/niice",
+      "description": "Connect Claude to your Niice brand portal: use the brand's guidelines for creative work, and send new assets to the brand's review feed."
+    }
+  ]
+}
