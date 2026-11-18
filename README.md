@@ -6,17 +6,28 @@ the model when to use it.
 
 ## Install
 
-In Claude Code:
+The Niice organization on claude.ai syncs this repository (Organization
+settings > Plugins & skills > Sync from GitHub). Members install "niice" in
+the Claude app from Customize > Plugins, then connect the Niice connector
+and sign in. Members do not need access to this repository.
+
+In Claude Code, add this repository as a marketplace and install from it:
 
 ```
-/plugin install niice --marketplace niice/ai-plugins
+/plugin marketplace add niice/ai-plugins
+/plugin install niice@niice
 ```
 
-In the Claude app, add `niice/ai-plugins` as a marketplace in Customize >
-Plugins, and install "niice" from it. Then connect the Niice connector on
-the plugin's Connectors tab and sign in.
+For this path you need access to the repository on GitHub.
 
-The repository is private, so you need access to it on GitHub.
+## Updates
+
+A push to `main` is a release. With "Sync automatically" on, each push
+starts a sync, and members get the new version with no new install. There
+is no publish step and no CI job.
+
+Do not upload the plugin by hand to the organization library. A plugin is
+in the synced marketplace or in the manual library, not in the two.
 
 ## Why a plugin, and not only the connector
 
@@ -37,8 +48,10 @@ plugins/niice/
     niice-review-submit/          offer to send a new asset for review
 ```
 
-`plugin.json` has no `version`. Claude then uses the commit as the version,
-so each push is an update. Add a `version` when a release must stay fixed.
+`plugin.json` has no `version`, and it must stay that way. Claude Code then
+uses the commit as the version, so each push is an update. With a fixed
+`version`, a user gets nothing new until someone changes it. The library on
+claude.ai does not read the field.
 
 ## Skills
 
