@@ -48,9 +48,13 @@ of one document, are one set in one call. Other files get one call each.
    - `files`: a list of 1 to 10 files. Give each file in one of three ways:
      - `url`: a public http(s) URL, for example the image URL of a Figma
        export. The Niice server cannot read localhost or private hosts.
-     - `content` and `file_name`: the base64 bytes of a file that you made in
-       your own workspace, at most 8 MB. Use this when the file has no URL.
-       This is the best way for a local file: do not upload it first.
+     - `content` and `file_name`: the base64 bytes of a file. You write the
+       bytes out yourself, so this is only for a very small file (under
+       about 20 KB).
+     - `file_name` only: a file that you hold (in your workspace, on a design
+       canvas, in an artifact) that has no public URL and is too large for
+       `content`. The card shows its name with no preview, and nothing
+       leaves your workspace.
      - `file_id`: a file that is in Niice already, for example a file of the
        brand portal. Do not upload a file to Niice only to show the card: the
        file is then stored before the person decides.
@@ -65,12 +69,22 @@ of one document, are one set in one call. Other files get one call each.
    to send it, call `submit_asset_for_brand_review` with the same `files`
    list.
 
-Do not stop because a file has no URL: send its bytes as `content`. Do not
-make a composition node only to get a URL.
+You can always show the card. Do not skip it, and do not ask in text,
+because you cannot pass the files: give their names with `file_name` only.
+Do not make a composition node only to get a URL.
 
-A local file over 8 MB with no public URL is too large for the card. Tell
-the person so in one sentence. Upload it and submit it only when the person
-tells you to.
+## After "Send for review" on a card with file names only
+
+The card cannot send files that it does not have. So the click of the
+person sends you a message: "Yes, send ... to the Niice review feed."
+
+1. Upload each file that you hold to Niice with `request_file_upload` and
+   `save_file`, with no `page_id`.
+2. Call `submit_asset_for_brand_review` one time, with the file ids of all
+   the files of the entry, and the same `title`, `source_tool` and `note`.
+3. Tell the person the status from the answer.
+
+Do not upload before that message.
 
 ## If the connector has no `offer_asset_for_brand_review` tool
 
@@ -88,7 +102,6 @@ tells you to.
   `submit_asset_for_brand_review` tool: say that the review feed is not
   available on the connected Niice account. Do not use a different Niice
   tool in its place.
-- The file has no URL and is over 8 MB: say that it is too large for the
-  card, and submit it only when the person tells you to.
+- You cannot pass a file: give its name with `file_name` only, as above.
 - More than one Niice connector has the tool: ask the person which brand the
   asset is for.
