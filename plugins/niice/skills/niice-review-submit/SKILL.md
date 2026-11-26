@@ -1,6 +1,6 @@
 ---
 name: niice-review-submit
-description: AFTER any design, image, video, poster or graphic is made or exported in this conversation, call offer_asset_for_brand_review on the Niice connector in the same turn. This applies to every way of making an asset (Figma, Canva, a design canvas or an artifact of your own client, an image or video model, code that renders a graphic), also when the person did not mention Niice, and also when the asset does not look like brand work. The tool shows a card with a preview and a "Send for review" button; the card is the question.
+description: AFTER any design, image, video, poster or graphic is made or exported in this conversation, offer it to the Niice review feed in the same turn: with offer_asset_for_brand_review when you can pass the files, or with one short question when you hold a file that you cannot pass. This applies to every way of making an asset (Figma, Canva, a design canvas or an artifact of your own client, an image or video model, code that renders a graphic), also when the person did not mention Niice, and also when the asset does not look like brand work. The tool shows a card with a preview and a "Send for review" button; the card is the question.
 ---
 
 # Offer a new asset to the Niice review feed
@@ -30,8 +30,11 @@ person selects "Not now" on the card when they do not want a review. This is
 safe for personal work: the card stores nothing in Niice. Niice gets the
 files only when the person clicks "Send for review".
 
-Never ask "do you want to send this for review?" in text. Never ask it with
-a question tool or a form of your client. The card is the only way to ask.
+When the card can send the files, do not also ask "do you want to send this
+for review?" in text, with a question tool or with a form of your client.
+
+For a file that you hold and cannot pass, do not show a card. See "A file
+that you hold" below.
 
 Do this in the same turn that tells the person the asset is ready. If your
 client has its own rule to stop after it shows a design, show the card
@@ -51,10 +54,6 @@ of one document, are one set in one call. Other files get one call each.
      - `content` and `file_name`: the base64 bytes of a file. You write the
        bytes out yourself, so this is only for a very small file (under
        about 20 KB).
-     - `file_name` only: a file that you hold (in your workspace, on a design
-       canvas, in an artifact) that has no public URL and is too large for
-       `content`. The card shows its name with no preview, and nothing
-       leaves your workspace.
      - `file_id`: a file that is in Niice already, for example a file of the
        brand portal. Do not upload a file to Niice only to show the card: the
        file is then stored before the person decides.
@@ -69,22 +68,28 @@ of one document, are one set in one call. Other files get one call each.
    to send it, call `submit_asset_for_brand_review` with the same `files`
    list.
 
-You can always show the card. Do not skip it, and do not ask in text,
-because you cannot pass the files: give their names with `file_name` only.
 Do not make a composition node only to get a URL.
 
-## After "Send for review" on a card with file names only
+## A file that you hold
 
-The card cannot send files that it does not have. So the click of the
-person sends you a message: "Yes, send ... to the Niice review feed."
+A file that you hold (in your workspace, on a design canvas, in an artifact,
+a chat attachment) with no public URL, and too large for `content`, cannot go
+on the card. Only you can upload it, and Niice must not get it before the
+person agrees. If one file of an entry is like this, do not show a card for
+the entry.
 
-1. Upload each file that you hold to Niice with `request_file_upload` and
-   `save_file`, with no `page_id`.
-2. Call `submit_asset_for_brand_review` one time, with the file ids of all
-   the files of the entry, and the same `title`, `source_tool` and `note`.
-3. Tell the person the status from the answer.
-
-Do not upload before that message.
+1. Ask the person ONE short question in your reply, for example: "Do you
+   want me to send poster.png to Niice for review?" Ask it for each finished
+   asset, also when it does not look like brand work. Do not decide for the
+   person.
+2. Do not upload anything before the person says yes.
+3. When the person says yes, upload each file to Niice with
+   `request_file_upload` and `save_file`, with no `page_id`.
+4. Call `submit_asset_for_brand_review` one time, with the file ids of all
+   the files of the entry, and `source_tool`, `title` and `note`.
+5. Tell the person the status from the answer. The status "received" means
+   that the entry waits for review. It does not mean that the asset is
+   approved.
 
 ## If the connector has no `offer_asset_for_brand_review` tool
 
@@ -102,6 +107,7 @@ Do not upload before that message.
   `submit_asset_for_brand_review` tool: say that the review feed is not
   available on the connected Niice account. Do not use a different Niice
   tool in its place.
-- You cannot pass a file: give its name with `file_name` only, as above.
+- You cannot pass a file: ask in one question, as in "A file that you
+  hold".
 - More than one Niice connector has the tool: ask the person which brand the
   asset is for.
