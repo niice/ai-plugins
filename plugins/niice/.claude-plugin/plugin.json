@@ -1,5 +1,13 @@
 {
   "name": "niice",
+  "displayName": "Niice",
   "description": "Connect Claude to your Niice brand portal: use the brand's guidelines for creative work, and send new assets to the brand's review feed.",
-  "author": { "name": "Niice", "url": "https://niice.co" }
+  "author": { "name": "Niice", "url": "https://niice.co" },
+  "homepage": "https://niice.com",
+  "repository": "https://github.com/niice/ai-plugins",
+  "license": "LicenseRef-Niice-Proprietary",
+  "keywords": ["brand", "brand-guidelines", "design", "review", "assets"],
+  "icon": "./icon.png",
+  "privacyPolicyUrl": "https://niice.com/legal/privacy",
+  "termsOfServiceUrl": "https://niice.com/legal/terms"
 }
