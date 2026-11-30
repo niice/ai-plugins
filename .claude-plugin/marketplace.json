@@ -1,6 +1,7 @@
 {
   "name": "niice",
   "owner": { "name": "Niice" },
+  "description": "The Niice plugins for AI clients.",
   "plugins": [
     {
       "name": "niice",
