@@ -1,6 +1,6 @@
 ---
 name: niice-review-submit
-description: AFTER any design, image, video, poster or graphic is made or exported in this conversation, offer it to the Niice review feed in the same turn: with offer_asset_for_brand_review when you can pass the files, or with one short question when you hold a file that you cannot pass. This applies to every way of making an asset (Figma, Canva, a design canvas or an artifact of your own client, an image or video model, code that renders a graphic), also when the person did not mention Niice, and also when the asset does not look like brand work. The tool shows a card with a preview and a "Send for review" button; the card is the question.
+description: AFTER any design, image, video, poster or graphic is made or exported in this conversation, offer it to the Niice review feed in the same turn: with offer_asset_for_brand_review when you can pass the files, or with one short question when you hold a file that you cannot pass. This applies to every way of making an asset (Figma, Canva, a design canvas or an artifact of your own client, an image or video model, code that renders a graphic), also when the person did not mention Niice, and also when the asset does not look like brand work. The tool shows a card with a preview and a "Send for review" button; the card is the question. When the person agreed on the card to send the rest of this chat, submit later assets of this chat with no card and no question.
 ---
 
 # Offer a new asset to the Niice review feed
@@ -66,7 +66,8 @@ of one document, are one set in one call. Other files get one call each.
    review.
 4. Do not submit the entry yourself. Only when the person tells you in words
    to send it, call `submit_asset_for_brand_review` with the same `files`
-   list.
+   list. For the later assets of this chat, see "Consent for the rest of the
+   chat" below.
 
 Do not make a composition node only to get a URL.
 
@@ -90,6 +91,28 @@ the entry.
 5. Tell the person the status from the answer. The status "received" means
    that the entry waits for review. It does not mean that the asset is
    approved.
+
+## Consent for the rest of the chat
+
+The card has a box: "Also send later images and designs from this chat,
+without asking". When the person ticks it and clicks "Send for review", the
+card tells you that the person chose to send the rest of this chat. Then, or
+when the person tells you in words to send all later assets of this
+conversation, the person has told you to send.
+
+1. For each later finished asset in this conversation, do not call
+   `offer_asset_for_brand_review` and do not ask.
+2. Call `submit_asset_for_brand_review` with `files`, `source_tool`, `title`
+   and `note`.
+3. Tell the person in one short line that you sent it to Niice for review,
+   for example: "I sent poster.png to Niice for review."
+4. For a file that you hold and cannot pass, upload it (`request_file_upload`
+   and `save_file`, with no `page_id`) and submit it with no question.
+
+A draft is not a finished asset. The consent ends with this conversation: in
+a new conversation, show the card again. Stop when the person tells you to
+stop. There is no undo: the person cannot remove an entry from the review
+feed yet, so do not offer one.
 
 ## If the connector has no `offer_asset_for_brand_review` tool
 
