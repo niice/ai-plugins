@@ -51,8 +51,11 @@ sends no data to other services.
   arguments: for example a search text, the content of a page that Claude
   writes, or the id of an entry.
 - **Files.** Claude sends a file to Niice only when you ask for it, when you
-  say yes to its question, or when you click "Send for review" on a card. After you tick "Also send later images and designs from this chat" on a card, Claude also sends the later finished assets of that chat, until the chat ends. A file can go as its bytes, or as a
-  public URL that the Niice server then downloads.
+  say yes to its question, or when you click "Send for review" on a card.
+  After you tick "Also send later images and designs from this chat" on a
+  card, Claude also sends the later finished assets of that chat, until the
+  chat ends. A file can go as its bytes, or as a public URL that the Niice
+  server then downloads.
 - **Sign-in token.** Your client keeps the token from the sign-in and sends
   it with each call.
 
