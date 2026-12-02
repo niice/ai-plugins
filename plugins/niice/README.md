@@ -25,9 +25,11 @@ The plugin has two parts:
     imagery, naming, colors, typography), Claude reads the guidelines in your
     portal and uses them as the source of truth.
   - `niice-review-submit`: when Claude makes or exports an image, a video or
-    a design, it shows a card that offers to send the asset to the review
-    feed of your brand. Nothing goes to Niice until you click "Send for
-    review" or tell Claude to send it.
+    a design, it offers to send the asset to the review feed of your brand.
+    It shows a card with a "Send for review" button. For a file that Claude
+    holds and cannot pass to the card, Claude asks you one short question
+    instead. Nothing goes to Niice until you click "Send for review" or tell
+    Claude to send it.
 
 The plugin runs no code on your computer. It has no hooks, no commands and
 no local server.
@@ -46,8 +48,8 @@ sends no data to other services.
 - **Tool calls.** When Claude uses a Niice tool, the connector gets the tool
   arguments: for example a search text, the content of a page that Claude
   writes, or the id of an entry.
-- **Files.** Claude sends a file to Niice only when you ask for it, or when
-  you click "Send for review" on a card. A file can go as its bytes, or as a
+- **Files.** Claude sends a file to Niice only when you ask for it, when you
+  say yes to its question, or when you click "Send for review" on a card. A file can go as its bytes, or as a
   public URL that the Niice server then downloads.
 - **Sign-in token.** Your client keeps the token from the sign-in and sends
   it with each call.
