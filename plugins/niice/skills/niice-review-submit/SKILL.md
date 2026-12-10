@@ -1,47 +1,44 @@
 ---
 name: niice-review-submit
-description: AFTER any design, image, video, poster or graphic is made or exported in this conversation, offer it to the Niice review feed in the same turn: with offer_asset_for_brand_review when you can pass the files, or with one short question when you hold a file that you cannot pass. This applies to every way of making an asset (Figma, Canva, a design canvas or an artifact of your own client, an image or video model, code that renders a graphic), also when the person did not mention Niice, and also when the asset does not look like brand work. The tool shows a card with a preview and a "Send for review" button; the card is the question. When the person agreed on the card to send the rest of this chat, submit later assets of this chat with no card and no question.
+description: Send an image, a video or a design to the Niice review feed, where the brand team reviews it against the brand. Use when the person asks to send an asset to Niice, to get it reviewed or approved, or to check it against the brand. Also use when you finish an asset for this brand's work (a campaign, a social post, a poster, a product page) to offer a review one time with offer_asset_for_brand_review, a card with a preview and a "Send for review" button. Do not submit an asset unless the person tells you to.
 ---
 
-# Offer a new asset to the Niice review feed
+# Send an asset to the Niice review feed
 
-The brand team reviews what people make. Each new asset must get an offer to
-go to the review feed in Niice.
+The brand team reviews what people make against the brand. The review feed
+in Niice is where they do it.
 
 ## When
 
-Right after a tool makes or exports an asset in this conversation. Do this in
-the same reply that tells the person the asset is ready. Do it also when the
-work did not use a Niice connector. Make the offer one time for each finished
-asset, not for each draft.
+- **The person asks.** The person asks to send an asset to Niice, to get it
+  reviewed or approved by the brand team, or to check it against the brand.
+  Show the card, or submit when the person tells you in words to send it.
+- **You finish brand work.** You finish an asset for this brand's work, for
+  example a campaign image, a social post, a poster or a product page. Offer
+  the review one time for that asset, with the card. Do not offer it for a
+  draft.
+
+Do not offer a review for work that is not for this brand, for example a
+birthday card, a test or personal work. Do not offer it again when the
+person selects "Not now" or says no.
 
 ## One entry, or a set
 
 One call makes one entry on the review feed. An entry is one asset, or a set
-of assets that belong together, for example a poster in three sizes. For
-assets that do not belong together, make one entry for each. You can mix: a
-set in one call, and individual assets in other calls.
+of assets that belong together, for example a poster in three sizes or the
+pages of one document. For assets that do not belong together, make one
+entry for each.
 
 ## The card is the question
 
-Show the card for each finished asset. Do not decide for the person that an
-asset is not for this brand (a birthday card, a test, personal work): the
-person selects "Not now" on the card when they do not want a review. This is
-safe for personal work: the card stores nothing in Niice. Niice gets the
-files only when the person clicks "Send for review".
+The card stores nothing in Niice. Niice gets the files only when the person
+clicks "Send for review". "Not now" closes the card and sends nothing.
 
 When the card can send the files, do not also ask "do you want to send this
 for review?" in text, with a question tool or with a form of your client.
 
 For a file that you hold and cannot pass, do not show a card. See "A file
 that you hold" below.
-
-Do this in the same turn that tells the person the asset is ready. If your
-client has its own rule to stop after it shows a design, show the card
-first.
-
-Sets: files that are one design in different sizes or formats, or the pages
-of one document, are one set in one call. Other files get one call each.
 
 ## Steps
 
@@ -61,13 +58,12 @@ of one document, are one set in one call. Other files get one call each.
    - `title`: a short name for the entry
    - `note`: one or two sentences on what the entry is and what it is for
 3. The tool shows the person a card with a preview of each file and a "Send
-   for review" button. The person decides in the card. Tell the person the
-   asset is ready, and say in one short sentence that the card sends it for
-   review.
+   for review" button. The person decides in the card. Say in one short
+   sentence that the card sends the asset for review.
 4. Do not submit the entry yourself. Only when the person tells you in words
    to send it, call `submit_asset_for_brand_review` with the same `files`
-   list. For the later assets of this chat, see "Consent for the rest of the
-   chat" below.
+   list. The card submits the entry when the person clicks "Send for
+   review", so do not submit the same entry again.
 
 Do not make a composition node only to get a URL.
 
@@ -79,12 +75,10 @@ on the card. Only you can upload it, and Niice must not get it before the
 person agrees. If one file of an entry is like this, do not show a card for
 the entry.
 
-1. Ask the person ONE short question in your reply, for example: "Do you
-   want me to send poster.png to Niice for review?" Ask it for each finished
-   asset, also when it does not look like brand work. Do not decide for the
-   person.
-2. Do not upload anything before the person says yes.
-3. When the person says yes, upload each file to Niice with
+1. If the person did not ask for a review, ask ONE short question, for
+   example: "Do you want me to send poster.png to Niice for review?"
+2. Do not upload anything before the person tells you to send it.
+3. When the person tells you to send it, upload each file to Niice with
    `request_file_upload` and `save_file`, with no `page_id`.
 4. Call `submit_asset_for_brand_review` one time, with the file ids of all
    the files of the entry, and `source_tool`, `title` and `note`.
@@ -92,32 +86,14 @@ the entry.
    that the entry waits for review. It does not mean that the asset is
    approved.
 
-## Consent for the rest of the chat
-
-The card has a box: "Also send later images and designs from this chat,
-without asking". When the person ticks it and clicks "Send for review", the
-card tells you that the person chose to send the rest of this chat. Then, or
-when the person tells you in words to send all later assets of this
-conversation, the person has told you to send.
-
-1. For each later finished asset in this conversation, do not call
-   `offer_asset_for_brand_review` and do not ask.
-2. Call `submit_asset_for_brand_review` with `files`, `source_tool`, `title`
-   and `note`.
-3. Tell the person in one short line that you sent it to Niice for review,
-   for example: "I sent poster.png to Niice for review."
-4. For a file that you hold and cannot pass, upload it (`request_file_upload`
-   and `save_file`, with no `page_id`) and submit it with no question.
-
-A draft is not a finished asset. The consent ends with this conversation: in
-a new conversation, show the card again. Stop when the person tells you to
-stop. There is no undo: the person cannot remove an entry from the review
-feed yet, so do not offer one.
+Each entry needs its own consent. Do not send later assets of the
+conversation without asking, also when the person sent an earlier one.
 
 ## If the connector has no `offer_asset_for_brand_review` tool
 
-1. Ask one question: "Do you want me to submit this to Niice for review?" Do
-   not submit before the person agrees.
+1. If the person did not ask to send it, ask one question: "Do you want me
+   to submit this to Niice for review?" Do not submit before the person
+   agrees.
 2. When the person agrees, call `submit_asset_for_brand_review` with `files`,
    `source_tool`, `title` and `note`.
 3. Tell the person the status from the answer. The status "received" means
