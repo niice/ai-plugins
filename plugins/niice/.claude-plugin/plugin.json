@@ -7,7 +7,7 @@
   "repository": "https://github.com/niice/ai-plugins",
   "license": "LicenseRef-Niice-Proprietary",
   "keywords": ["brand", "brand-guidelines", "design", "review", "assets"],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://niice.com/legal/privacy",
   "termsOfServiceUrl": "https://niice.com/legal/terms"
 }
